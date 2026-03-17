@@ -3,4 +3,11 @@ Exceptions maken
 Speler die mag beginnen verwijderen, speler 1 altijd geit en 2 tijger
 Leaderbord scherm maken
 Databank aanmaken
+terug knop speler schem werkt niet, speler1 text weg.
+computer speler fixen
 
+
+
+
+optioneel:
+geiten eerst bevestigen voor plaatsen

@@ -1,0 +1,6 @@
+Board scherm een button maken om terug te gaan
+Exceptions maken
+Speler die mag beginnen verwijderen, speler 1 altijd geit en 2 tijger
+Leaderbord scherm maken
+Databank aanmaken
+

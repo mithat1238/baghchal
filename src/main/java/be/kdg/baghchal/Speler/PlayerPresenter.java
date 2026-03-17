@@ -3,6 +3,9 @@ package be.kdg.baghchal.Speler;
 import be.kdg.baghchal.Game.GameView;
 import be.kdg.baghchal.Game.GamePresenter;
 import be.kdg.baghchal.Model.GameModel;
+import be.kdg.baghchal.Modus.LoadscreenView;
+import be.kdg.baghchal.Modus.LoadscreenPresenter;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class PlayerPresenter {
@@ -34,12 +37,10 @@ public class PlayerPresenter {
         }
         view.verbergFout();
 
-        String beginner = view.getWieBegint();
-        String rol = view.getSpeler1Rol();
-
-        // Bepaal wie geit en wie tijger is op basis van de gekozen rol
-        String naamGeit   = rol.equals("GEIT")   ? naam1 : naam2;
-        String naamTijger = rol.equals("TIJGER")  ? naam1 : naam2;
+        String beginner = "SPELER1";
+        String naamGeit   = naam1;
+        String naamTijger = naam2;
+        String rol = "GEIT";
 
         GameModel model = new GameModel(!tweeSpelers, beginner, rol, naamGeit, naamTijger);
         GameView gameView = new GameView();
@@ -49,6 +50,9 @@ public class PlayerPresenter {
     }
 
     private void naarVorige() {
-
+        LoadscreenView loadscreenView = new LoadscreenView();
+        new LoadscreenPresenter(loadscreenView, stage);
+        stage.setScene(new Scene(loadscreenView, 560, 620));
+        stage.setFullScreen(true);
     }
 }

@@ -1,0 +1,94 @@
+/* ═══════════════════════════════════════════════════════
+   Bagh Chal — GameView stijlen
+   Thema: Nacht / Sterrenhemel (donkerblauw & zilver)
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Bovenbalk titel ───────────────────────────────────── */
+.top-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E8EEF8;
+    -fx-effect: dropshadow(gaussian, #8899CC99, 8, 0.4, 0, 1);
+}
+
+/* ── Status label ──────────────────────────────────────── */
+.status-label {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 14px;
+    -fx-text-fill: #B8A050;
+    -fx-font-style: italic;
+}
+
+/* ── Terug knop ────────────────────────────────────────── */
+.back-button {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 13px;
+    -fx-background-color: transparent;
+    -fx-border-color: #1A2F6B;
+    -fx-border-width: 1.5px;
+    -fx-text-fill: #5566AA;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-cursor: hand;
+    -fx-pref-width: 90px;
+    -fx-pref-height: 32px;
+}
+
+.back-button:hover {
+    -fx-border-color: #C0C8D8;
+    -fx-text-fill: #C0C8D8;
+}
+
+/* ── Bordcel ───────────────────────────────────────────── */
+.board-cell {
+    -fx-background-color: transparent;
+}
+
+.board-cell:hover {
+    -fx-background-color: #FFFFFF18;
+    -fx-cursor: hand;
+}
+
+/* ── Geselecteerde cel ─────────────────────────────────── */
+.cell-selected {
+    -fx-background-color: #B8A05033;
+    -fx-border-color: #B8A050;
+    -fx-border-width: 2px;
+}
+
+/* ── Knooppunt (kleine cirkel op elk kruispunt) ────────── */
+.node-circle {
+    -fx-fill: #C0C8D8;
+    -fx-opacity: 0.4;
+}
+
+/* ── Bordlijnen ────────────────────────────────────────── */
+.board-line {
+    -fx-stroke: #C0C8D8;
+    -fx-stroke-width: 1.2;
+    -fx-opacity: 0.5;
+}
+
+/* ── Tijger cirkel ─────────────────────────────────────── */
+.tiger-circle {
+    -fx-fill: #CC6600;
+    -fx-stroke: #FFB347;
+    -fx-stroke-width: 2px;
+    -fx-effect: dropshadow(gaussian, #CC660099, 6, 0.3, 0, 1);
+}
+
+/* ── Geit cirkel ───────────────────────────────────────── */
+.goat-circle {
+    -fx-fill: #2A4090;
+    -fx-stroke: #C0C8D8;
+    -fx-stroke-width: 2px;
+    -fx-effect: dropshadow(gaussian, #8899CC66, 6, 0.3, 0, 1);
+}
+
+/* ── Info labels onderbalk ─────────────────────────────── */
+.info-label {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 13px;
+    -fx-text-fill: #A0A8B8;
+}

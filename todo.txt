@@ -1,10 +1,11 @@
-Board scherm een button maken om terug te gaan
 Exceptions maken
-zorgen dat geit altijd eerste zet doet
 Leaderbord scherm maken
 Databank aanmaken
 computer speler fixen
 
 
+
 optioneel:
 geiten eerst bevestigen voor plaatsen
+als de stage veranderd dat het full screen blijft
+uitleg scherm iets mooier

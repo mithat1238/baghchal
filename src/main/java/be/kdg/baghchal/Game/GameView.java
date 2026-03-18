@@ -15,10 +15,12 @@ public class GameView extends BorderPane {
     private StackPane bordContainer = new StackPane(canvas, pionPane);
     private Label lblBeurt, lblFase, lblVoorraad, lblOpBord, lblOpgegeten, lblWin;
     private Label lblNaamGeit, lblNaamTijger;
+    private javafx.scene.control.Button btnTerug;
 
     public GameView() {
         try {
             getStylesheets().add(getClass().getResource("/be/kdg/baghchal/css/style.css").toExternalForm());
+            getStylesheets().add(getClass().getResource("/be/kdg/baghchal/css/start.css").toExternalForm());
             getStyleClass().add("game-root");
         } catch (Exception e) { setStyle("-fx-background-color: #050A18;"); }
 
@@ -31,7 +33,7 @@ public class GameView extends BorderPane {
         statusBalk.getStyleClass().add("status-balk");
         lblBeurt     = maakStatBox(statusBalk, "BEURT");
         lblFase      = maakStatBox(statusBalk, "FASE");
-        lblVoorraad  = maakStatBox(statusBalk, "VOORRAAD");
+        lblVoorraad  = maakStatBox(statusBalk, "GEITEN");
         lblOpBord    = maakStatBox(statusBalk, "OP BORD");
         lblOpgegeten = maakStatBox(statusBalk, "DOOD");
 
@@ -52,7 +54,7 @@ public class GameView extends BorderPane {
 
         VBox top = new VBox(4, statusBalk, namenBalk);
         setTop(top);
-        setCenter(new VBox(20, bordContainer, lblWin) {{ setAlignment(Pos.CENTER); }});
+        setCenter(new VBox(20, bordContainer, lblWin, btnTerug) {{ setAlignment(Pos.CENTER); }});
     }
 
     private Label maakNaamLabel(String tekst) {
@@ -86,6 +88,8 @@ public class GameView extends BorderPane {
     }
 
     private void tekenBord() {
+        btnTerug = new javafx.scene.control.Button("← Terug");
+        btnTerug.getStyleClass().add("menu-button-exit");
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.setStroke(Color.web("#3A5080"));
         gc.setLineWidth(2);
@@ -125,4 +129,5 @@ public class GameView extends BorderPane {
 
     public void toonWinmelding(String t, String s) { lblWin.setText(t + " | " + s); }
     public StackPane getBordContainer() { return bordContainer; }
+    public javafx.scene.control.Button getBtnTerug() { return btnTerug; }
 }

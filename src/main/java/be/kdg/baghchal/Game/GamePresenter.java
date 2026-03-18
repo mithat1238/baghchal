@@ -3,16 +3,29 @@ package be.kdg.baghchal.Game;
 import be.kdg.baghchal.Model.GameModel;
 import javafx.animation.PauseTransition;
 import javafx.util.Duration;
+import be.kdg.baghchal.Speler.PlayerView;
+import be.kdg.baghchal.Speler.PlayerPresenter;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 public class GamePresenter {
     private final GameView view;
     private final GameModel model;
+    private final Stage stage;
 
-    public GamePresenter(GameView view, GameModel model) {
+    public GamePresenter(GameView view, GameModel model, Stage stage) {
         this.view = view;
         this.model = model;
+        this.stage = stage;
 
         view.setNamen(model.getNaamGeit(), model.getNaamTijger());
+
+        view.getBtnTerug().setOnAction(e -> {
+            PlayerView playerView = new PlayerView(!model.isTegenAi());
+            new PlayerPresenter(playerView, stage, !model.isTegenAi());
+            stage.setScene(new Scene(playerView, 560, 620));
+            stage.setFullScreen(true);
+        });
 
         view.getBordContainer().setOnMouseClicked(e -> {
             if (model.isSpelVoorbij()) return;

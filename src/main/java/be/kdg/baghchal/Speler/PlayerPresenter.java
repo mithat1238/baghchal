@@ -44,7 +44,7 @@ public class PlayerPresenter {
 
         GameModel model = new GameModel(!tweeSpelers, beginner, rol, naamGeit, naamTijger);
         GameView gameView = new GameView();
-        new GamePresenter(gameView, model);
+        new GamePresenter(gameView, model, stage);
 
         stage.getScene().setRoot(gameView);
     }

@@ -16,7 +16,7 @@ public class GameModel {
         this.winChecker = new WinChecker(moveService);
         this.tegenAi = tegenAi;
 
-        state.setGeitAanBeurt(beginner.equalsIgnoreCase("GEIT"));
+        state.setGeitAanBeurt(true);
     }
 
     public String getNaamGeit()   { return state.getNaamGeit(); }

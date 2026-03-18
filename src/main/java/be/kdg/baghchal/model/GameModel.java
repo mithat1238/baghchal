@@ -1,4 +1,4 @@
-package be.kdg.baghchal.Model;
+package be.kdg.baghchal.model;
 
 public class GameModel {
     private final GameState state;

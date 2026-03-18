@@ -1,6 +1,6 @@
-package be.kdg.baghchal.Leaderboard;
+package be.kdg.baghchal.leaderboard;
 
-import be.kdg.baghchal.Database.LeaderboardEntry;
+import be.kdg.baghchal.database.LeaderboardEntry;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;

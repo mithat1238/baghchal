@@ -1,4 +1,4 @@
-package be.kdg.baghchal.Database;
+package be.kdg.baghchal.database;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

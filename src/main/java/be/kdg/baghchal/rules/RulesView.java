@@ -1,4 +1,4 @@
-package be.kdg.baghchal.Rules;
+package be.kdg.baghchal.rules;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -13,11 +13,17 @@ public class RulesView extends BorderPane {
     private HBox   topBar;
 
     public RulesView() {
-        getStylesheets().add(
-                getClass().getResource("/be/kdg/baghchal/css/start.css").toExternalForm()
-        );
+        loadStylesheet();
         initialiseNodes();
         layoutNodes();
+    }
+
+    private void loadStylesheet() {
+        var resource = getClass().getResource("/be/kdg/baghchal/css/start.css");
+        if (resource == null) {
+            throw new IllegalStateException("CSS-bestand niet gevonden: /be/kdg/baghchal/css/start.css");
+        }
+        getStylesheets().add(resource.toExternalForm());
     }
 
     private void initialiseNodes() {
@@ -39,7 +45,6 @@ public class RulesView extends BorderPane {
         topBar.setPadding(new Insets(16, 24, 16, 24));
         topBar.getStyleClass().add("top-bar");
         topBar.getChildren().addAll(btnTerug, spacer, lblTitel);
-
 
         contentBox.setPadding(new Insets(32, 40, 32, 40));
         contentBox.getChildren().addAll(
@@ -66,7 +71,6 @@ public class RulesView extends BorderPane {
         setTop(topBar);
         setCenter(contentBox);
     }
-
 
     private Label maakTitel(String tekst) {
         Label lbl = new Label(tekst);

@@ -1,4 +1,4 @@
-package be.kdg.baghchal.Database;
+package be.kdg.baghchal.database;
 
 /**
  * Immutable data class that holds one row from the leaderboard query.

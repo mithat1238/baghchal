@@ -1,4 +1,4 @@
-package be.kdg.baghchal.Model;
+package be.kdg.baghchal.model;
 
 public class GameState {
     private final Piece[][] bord = new Piece[5][5];

@@ -1,4 +1,4 @@
-package be.kdg.baghchal.Modus;
+package be.kdg.baghchal.loadscreen;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

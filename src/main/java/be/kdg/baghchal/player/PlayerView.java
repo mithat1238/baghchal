@@ -1,4 +1,4 @@
-package be.kdg.baghchal.Speler;
+package be.kdg.baghchal.player;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

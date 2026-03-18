@@ -1,4 +1,4 @@
-package be.kdg.baghchal.Model;
+package be.kdg.baghchal.model;
 
 import java.util.ArrayList;
 import java.util.List;

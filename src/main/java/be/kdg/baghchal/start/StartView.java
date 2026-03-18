@@ -1,4 +1,4 @@
-package be.kdg.baghchal.Start;
+package be.kdg.baghchal.start;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

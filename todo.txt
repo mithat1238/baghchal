@@ -1,7 +1,5 @@
 Exceptions maken
-Leaderbord scherm maken
-Databank aanmaken
-computer speler fixen
+tweede persoon en ai moet nog in leaderboard verschijnen
 
 
 

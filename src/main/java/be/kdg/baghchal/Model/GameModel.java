@@ -9,6 +9,10 @@ public class GameModel {
 
     private int selR = -1, selC = -1;
 
+    // ── Nieuw: zetenteller en starttijd ──────────────────────────────────────
+    private int  aantalZetten = 0;
+    private final long startTijd = System.currentTimeMillis();
+
     public GameModel(boolean tegenAi, String beginner, String rol, String naamGeit, String naamTijger) {
         this.state = new GameState(naamGeit, naamTijger);
         this.moveService = new MoveService();
@@ -48,6 +52,7 @@ public class GameModel {
             }
             selR = -1;
             selC = -1;
+            aantalZetten++;   // tel elke voltooide zet
         }
     }
 
@@ -58,22 +63,40 @@ public class GameModel {
         return 0;
     }
 
-    public boolean hasSelectie() { return selR != -1; }
-    public int getSelRij() { return selR; }
-    public int getSelCol() { return selC; }
-    public boolean isGeitAanBeurt() { return state.isGeitAanBeurt(); }
-    public int getGeitenInVoorraad() { return state.getGeitenInVoorraad(); }
-    public int getOpgegetenGeiten() { return state.getOpgegetenGeiten(); }
-    public boolean isTegenAi() { return tegenAi; }
-    public boolean isSpelVoorbij() { return winChecker.geitenWinnen(state) || winChecker.tijgersWinnen(state); }
+    public boolean hasSelectie()      { return selR != -1; }
+    public int getSelRij()            { return selR; }
+    public int getSelCol()            { return selC; }
+    public boolean isGeitAanBeurt()   { return state.isGeitAanBeurt(); }
+    public int getGeitenInVoorraad()  { return state.getGeitenInVoorraad(); }
+    public int getOpgegetenGeiten()   { return state.getOpgegetenGeiten(); }
+    public boolean isTegenAi()        { return tegenAi; }
+    public boolean isSpelVoorbij()    { return winChecker.geitenWinnen(state) || winChecker.tijgersWinnen(state); }
 
     public String getWinnaarTekst() {
         if (winChecker.tijgersWinnen(state)) return "Tijgers winnen! 🐯";
-        if (winChecker.geitenWinnen(state)) return "Geiten winnen! 🐐";
+        if (winChecker.geitenWinnen(state))  return "Geiten winnen! 🐐";
         return "";
     }
 
     public void doeAiZet() {
         aiService.doeZet(state);
+        aantalZetten++;   // AI-zet ook meetellen
+    }
+
+    /** Totaal aantal voltooide zetten in dit spel. */
+    public int getAantalZetten() {
+        return aantalZetten;
+    }
+
+    /** Speelduur in seconden vanaf het aanmaken van het model. */
+    public int getSpeelduurSeconden() {
+        return (int) ((System.currentTimeMillis() - startTijd) / 1000);
+    }
+
+    /** Geeft "goat" of "tiger" terug als winnaar-string voor de database. */
+    public String getWinnaarVoorDb() {
+        if (winChecker.tijgersWinnen(state)) return "tiger";
+        if (winChecker.geitenWinnen(state))  return "goat";
+        return "";
     }
 }

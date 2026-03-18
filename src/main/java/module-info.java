@@ -3,6 +3,8 @@ module kdg.demo {
     requires javafx.fxml;
     requires javafx.graphics;
 
+    requires java.sql;
+    requires org.postgresql.jdbc;
 
     opens be to javafx.fxml;
     exports be.kdg.baghchal;

@@ -19,11 +19,7 @@ public class RulesView extends BorderPane {
     }
 
     private void loadStylesheet() {
-        var resource = getClass().getResource("/be/kdg/baghchal/css/start.css");
-        if (resource == null) {
-            throw new IllegalStateException("CSS-bestand niet gevonden: /be/kdg/baghchal/css/start.css");
-        }
-        getStylesheets().add(resource.toExternalForm());
+        getStylesheets().add(getClass().getResource("/be/kdg/baghchal/css/start.css").toExternalForm());
     }
 
     private void initialiseNodes() {
@@ -35,7 +31,6 @@ public class RulesView extends BorderPane {
     }
 
     private void layoutNodes() {
-
         Label lblTitel = new Label("SPELUITLEG");
         lblTitel.getStyleClass().add("rules-section-title");
 

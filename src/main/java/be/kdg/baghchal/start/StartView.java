@@ -53,11 +53,7 @@ public class StartView extends BorderPane {
     }
 
     private void loadStylesheet() {
-        var resource = getClass().getResource("/be/kdg/baghchal/css/start.css");
-        if (resource == null) {
-            throw new IllegalStateException("CSS-bestand niet gevonden: /be/kdg/baghchal/css/start.css");
-        }
-        getStylesheets().add(resource.toExternalForm());
+        getStylesheets().add(getClass().getResource("/be/kdg/baghchal/css/start.css").toExternalForm());
     }
 
     private Region makeDivider() {

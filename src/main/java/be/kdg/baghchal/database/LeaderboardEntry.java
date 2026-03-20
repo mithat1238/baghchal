@@ -1,9 +1,6 @@
 package be.kdg.baghchal.database;
 
-/**
- * Immutable data class that holds one row from the leaderboard query.
- * Every field maps directly to a column in the leaderboard view.
- */
+
 public class LeaderboardEntry {
 
     private final int    rank;
@@ -42,7 +39,7 @@ public class LeaderboardEntry {
     public double getAvgMovesPerGame()      { return avgMovesPerGame; }
     public double getAvgSecondsPerMove()    { return avgSecondsPerMove; }
 
-    /** Returns total play time formatted as HH:MM:SS. */
+
     public String getFormattedPlayTime() {
         int h = totalPlayTimeSeconds / 3600;
         int m = (totalPlayTimeSeconds % 3600) / 60;

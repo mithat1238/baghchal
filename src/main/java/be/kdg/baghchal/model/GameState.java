@@ -18,13 +18,31 @@ public class GameState {
         bord[0][0] = bord[0][4] = bord[4][0] = bord[4][4] = Piece.TIGER;
     }
 
-    public Piece[][] getBord() { return bord; }
-    public boolean isGeitAanBeurt() { return geitAanBeurt; }
-    public void setGeitAanBeurt(boolean b) { this.geitAanBeurt = b; }
-    public int getGeitenInVoorraad() { return geitenInVoorraad; }
-    public void setGeitenInVoorraad(int v) { this.geitenInVoorraad = v; }
-    public int getOpgegetenGeiten() { return opgegetenGeiten; }
-    public void setOpgegetenGeiten(int v) { this.opgegetenGeiten = v; }
-    public String getNaamGeit() { return naamGeit; }
-    public String getNaamTijger() { return naamTijger; }
+    public Piece[][] getBord() {
+        return bord;
+    }
+    public boolean isGeitAanBeurt() {
+        return geitAanBeurt;
+    }
+    public void setGeitAanBeurt(boolean b) {
+        this.geitAanBeurt = b;
+    }
+    public int getGeitenInVoorraad() {
+        return geitenInVoorraad;
+    }
+    public void setGeitenInVoorraad(int v) {
+        this.geitenInVoorraad = v;
+    }
+    public int getOpgegetenGeiten() {
+        return opgegetenGeiten;
+    }
+    public void setOpgegetenGeiten(int v) {
+        this.opgegetenGeiten = v;
+    }
+    public String getNaamGeit() {
+        return naamGeit;
+    }
+    public String getNaamTijger() {
+        return naamTijger;
+    }
 }

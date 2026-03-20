@@ -6,7 +6,6 @@ import be.kdg.baghchal.start.StartPresenter;
 import be.kdg.baghchal.start.StartView;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 public class LoadscreenPresenter {
@@ -21,41 +20,27 @@ public class LoadscreenPresenter {
     }
 
     private void addEventHandlers() {
-        view.getBtnTweeSpelers().setOnAction(e -> naarSpelerScherm(true));
-        view.getBtnVsComputer().setOnAction(e -> naarSpelerScherm(false));
-        view.getBtnTerug().setOnAction(e -> naarStartScherm());
-    }
-
-    private void naarSpelerScherm(boolean tweeSpelers) {
-        try {
-            PlayerView playerView = new PlayerView(tweeSpelers);
-            new PlayerPresenter(playerView, stage, tweeSpelers);
+        view.getBtnTweeSpelers().setOnAction(e -> {
+            PlayerView playerView = new PlayerView(true);
+            new PlayerPresenter(playerView, stage, true);
             navigeerNaar(playerView);
-        } catch (IllegalStateException e) {
-            toonFoutmelding(e.getMessage());
-        }
-    }
+        });
 
-    private void naarStartScherm() {
-        try {
+        view.getBtnVsComputer().setOnAction(e -> {
+            PlayerView playerView = new PlayerView(false);
+            new PlayerPresenter(playerView, stage, false);
+            navigeerNaar(playerView);
+        });
+
+        view.getBtnTerug().setOnAction(e -> {
             StartView startView = new StartView();
             new StartPresenter(startView, stage);
             navigeerNaar(startView);
-        } catch (IllegalStateException e) {
-            toonFoutmelding(e.getMessage());
-        }
+        });
     }
 
     private void navigeerNaar(Parent root) {
         stage.setScene(new Scene(root, 560, 620));
         stage.setFullScreen(true);
-    }
-
-    private void toonFoutmelding(String boodschap) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Fout");
-        alert.setHeaderText("Er is iets fout gegaan");
-        alert.setContentText(boodschap);
-        alert.showAndWait();
     }
 }

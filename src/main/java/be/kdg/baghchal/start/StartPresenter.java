@@ -7,7 +7,6 @@ import be.kdg.baghchal.rules.RulesView;
 import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 public class StartPresenter {
@@ -22,41 +21,25 @@ public class StartPresenter {
     }
 
     private void addEventHandlers() {
-        view.getBtnNieuwSpel().setOnAction(e -> openModusScherm());
-        view.getBtnSpeluitleg().setOnAction(e -> openRegelScherm());
+        view.getBtnNieuwSpel().setOnAction(e -> naarLoadscreen());
+        view.getBtnSpeluitleg().setOnAction(e -> naarSpeluitleg());
         view.getBtnAfsluiten().setOnAction(e -> Platform.exit());
     }
 
-    private void openModusScherm() {
-        try {
-            LoadscreenView loadscreenView = new LoadscreenView();
-            new LoadscreenPresenter(loadscreenView, stage);
-            navigeerNaar(loadscreenView);
-        } catch (IllegalStateException e) {
-            toonFoutmelding(e.getMessage());
-        }
+    private void naarLoadscreen() {
+        LoadscreenView loadscreenView = new LoadscreenView();
+        new LoadscreenPresenter(loadscreenView, stage);
+        navigeerNaar(loadscreenView);
     }
 
-    private void openRegelScherm() {
-        try {
-            RulesView rulesView = new RulesView();
-            new RulesPresenter(rulesView, stage);
-            navigeerNaar(rulesView);
-        } catch (IllegalStateException e) {
-            toonFoutmelding(e.getMessage());
-        }
+    private void naarSpeluitleg() {
+        RulesView rulesView = new RulesView();
+        new RulesPresenter(rulesView, stage);
+        navigeerNaar(rulesView);
     }
 
     private void navigeerNaar(Parent root) {
         stage.setScene(new Scene(root, 560, 620));
         stage.setFullScreen(true);
-    }
-
-    private void toonFoutmelding(String boodschap) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Fout");
-        alert.setHeaderText("Er is iets fout gegaan");
-        alert.setContentText(boodschap);
-        alert.showAndWait();
     }
 }

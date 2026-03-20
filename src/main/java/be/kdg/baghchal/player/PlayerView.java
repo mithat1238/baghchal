@@ -9,13 +9,13 @@ public class PlayerView extends BorderPane {
 
     private final boolean tweeSpelers;
 
-    private TextField   txtSpeler1;
-    private TextField   txtSpeler2;
-    private Label       lblSpeler2;
-    private Button      btnStart;
-    private Button      btnTerug;
-    private Label       lblFout;
-    private VBox        centerBox;
+    private TextField txtSpeler1;
+    private TextField txtSpeler2;
+    private Label     lblSpeler2;
+    private Button    btnStart;
+    private Button    btnTerug;
+    private Label     lblFout;
+    private VBox      centerBox;
 
     public PlayerView(boolean tweeSpelers) {
         this.tweeSpelers = tweeSpelers;
@@ -25,11 +25,7 @@ public class PlayerView extends BorderPane {
     }
 
     private void loadStylesheet() {
-        var resource = getClass().getResource("/be/kdg/baghchal/css/start.css");
-        if (resource == null) {
-            throw new IllegalStateException("CSS-bestand niet gevonden: /be/kdg/baghchal/css/start.css");
-        }
-        getStylesheets().add(resource.toExternalForm());
+        getStylesheets().add(getClass().getResource("/be/kdg/baghchal/css/start.css").toExternalForm());
     }
 
     private void initialiseNodes() {
@@ -102,11 +98,10 @@ public class PlayerView extends BorderPane {
         lblSpeler2.setManaged(zichtbaar);
     }
 
-    public void toonFout(String tekst) { lblFout.setText(tekst); }
-    public void verbergFout()          { lblFout.setText(""); }
-
-    public Button  getBtnStart()    { return btnStart; }
-    public Button  getBtnTerug()    { return btnTerug; }
-    public String  getNaamSpeler1() { return txtSpeler1.getText().trim(); }
-    public String  getNaamSpeler2() { return txtSpeler2.getText().trim(); }
+    public void   toonFout(String tekst) { lblFout.setText(tekst); }
+    public void   verbergFout()          { lblFout.setText(""); }
+    public Button getBtnStart()          { return btnStart; }
+    public Button getBtnTerug()          { return btnTerug; }
+    public String getNaamSpeler1()       { return txtSpeler1.getText().trim(); }
+    public String getNaamSpeler2()       { return txtSpeler2.getText().trim(); }
 }

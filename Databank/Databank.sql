@@ -1,9 +1,7 @@
--- BaghChal database schema
--- Run this once in your PostgreSQL database "baghchal"
 
 CREATE TABLE players (
     player_id   INT          PRIMARY KEY,
-    player_name VARCHAR(100) NOT NULL
+    player_name VARCHAR(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE games (

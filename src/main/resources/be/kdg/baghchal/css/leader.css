@@ -1,0 +1,124 @@
+.root {
+    -fx-background-color: #050A18;
+}
+
+.header {
+    -fx-background-color: #050A18;
+    -fx-border-color: #1A2840;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 24 0 16 0;
+    -fx-alignment: center;
+}
+
+.header-title {
+    -fx-font-family: Monospace;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00FBFF;
+}
+
+.table-header-row {
+    -fx-background-color: #1A2840;
+    -fx-padding: 8 0 8 0;
+}
+
+.table-header-cell {
+    -fx-font-family: Monospace;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00FBFF;
+    -fx-padding: 0 6 0 6;
+}
+
+.row-odd {
+    -fx-background-color: #0C1428;
+    -fx-padding: 7 0 7 0;
+}
+
+.row-even {
+    -fx-background-color: #080E1E;
+    -fx-padding: 7 0 7 0;
+}
+
+.row-odd:hover,
+.row-even:hover {
+    -fx-background-color: #0F1E38;
+}
+
+.cell-default {
+    -fx-font-family: Monospace;
+    -fx-font-size: 13px;
+    -fx-text-fill: white;
+    -fx-padding: 0 6 0 6;
+}
+
+.cell-name {
+    -fx-text-fill: #00FBFF;
+}
+
+.cell-rank {
+    -fx-font-weight: bold;
+}
+
+.cell-wins {
+    -fx-text-fill: #00FF88;
+}
+
+.cell-losses {
+    -fx-text-fill: #FF4500;
+}
+
+.status-label {
+    -fx-font-family: Monospace;
+    -fx-font-size: 14px;
+    -fx-text-fill: #888888;
+    -fx-alignment: center;
+}
+
+.btn-back {
+    -fx-background-color: transparent;
+    -fx-border-color: #FF4500;
+    -fx-border-radius: 4;
+    -fx-text-fill: #FF4500;
+    -fx-font-family: Monospace;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-padding: 8 24 8 24;
+}
+
+.btn-back:hover {
+    -fx-background-color: #FF450022;
+}
+
+.btn-refresh {
+    -fx-background-color: transparent;
+    -fx-border-color: #00FBFF;
+    -fx-border-radius: 4;
+    -fx-text-fill: #00FBFF;
+    -fx-font-family: Monospace;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-padding: 8 24 8 24;
+}
+
+.btn-refresh:hover {
+    -fx-background-color: #00FBFF22;
+}
+
+.footer {
+    -fx-background-color: #050A18;
+    -fx-border-color: #1A2840;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 16 0 24 0;
+    -fx-alignment: center;
+}
+
+.scroll-pane {
+    -fx-background: #050A18;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
